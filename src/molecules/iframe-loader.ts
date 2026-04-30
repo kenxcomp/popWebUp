@@ -21,6 +21,22 @@ export class IframeLoader {
     frame.className = "popwebup-frame";
     frame.referrerPolicy = "no-referrer-when-downgrade";
     frame.setAttribute("allow", "clipboard-read; clipboard-write; fullscreen");
+    frame.setAttribute(
+      "sandbox",
+      [
+        "allow-forms",
+        "allow-scripts",
+        "allow-same-origin",
+        "allow-popups",
+        "allow-popups-to-escape-sandbox",
+        "allow-downloads",
+        "allow-modals",
+        "allow-storage-access-by-user-activation",
+        "allow-presentation",
+        "allow-pointer-lock",
+        "allow-orientation-lock"
+      ].join(" ")
+    );
     frame.src = url;
 
     const timeoutMs = this.options.timeoutMs ?? 9000;
