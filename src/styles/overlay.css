@@ -45,15 +45,53 @@
 
 .popwebup-toolbar {
   flex: 0 0 auto;
-  height: 44px;
+  height: 48px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 12px;
-  background: #f6f6f7;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 0 10px 0 12px;
+  background: linear-gradient(180deg, #fbfbfc 0%, #f4f4f6 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   font-size: 13px;
-  color: #2c2c2e;
+  color: #1d1d1f;
+  position: relative;
+}
+
+.popwebup-toolbar::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+.popwebup-url-pill {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.popwebup-url-pill:hover {
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.popwebup-proto-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #34a853;
 }
 
 .popwebup-url {
@@ -62,42 +100,67 @@
   font-family:
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   font-size: 12px;
-  color: #5c5c66;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 8px;
-  padding: 6px 10px;
-  height: 28px;
-  line-height: 16px;
+  letter-spacing: 0.01em;
+  color: #3c3c43;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   user-select: text;
+  cursor: text;
 }
 
 .popwebup-btn {
   flex: 0 0 auto;
-  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
   padding: 0 12px;
-  border: none;
-  border-radius: 8px;
-  background: #e9e9ec;
-  color: #2c2c2e;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1d1d1f;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 120ms ease-out;
+  transition:
+    background 120ms ease-out,
+    border-color 120ms ease-out,
+    transform 80ms ease-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 .popwebup-btn:hover {
-  background: #dfdfe4;
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.12);
 }
 
-.popwebup-btn-icon {
-  width: 28px;
+.popwebup-btn:active {
+  transform: scale(0.96);
+}
+
+.popwebup-btn-primary {
+  padding: 0 12px 0 10px;
+}
+
+.popwebup-btn-primary svg {
+  opacity: 0.7;
+}
+
+.popwebup-btn-close {
+  width: 32px;
   padding: 0;
-  font-size: 16px;
-  line-height: 1;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: #6c6c70;
+}
+
+.popwebup-btn-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: transparent;
+  color: #1d1d1f;
 }
 
 .popwebup-progress {
@@ -206,21 +269,49 @@
       0 0 0 0.5px rgba(255, 255, 255, 0.08);
   }
   .popwebup-toolbar {
-    background: #2c2c2e;
-    border-bottom-color: rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, #2a2a2c 0%, #232325 100%);
+    border-bottom-color: rgba(0, 0, 0, 0.4);
     color: #f2f2f7;
+  }
+  .popwebup-toolbar::after {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .popwebup-url-pill {
+    background: rgba(0, 0, 0, 0.25);
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+  .popwebup-url-pill:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 1px 4px rgba(0, 0, 0, 0.3);
+  }
+  .popwebup-proto-icon {
+    color: #4ade80;
   }
   .popwebup-url {
-    background: #1c1c1e;
-    border-color: rgba(255, 255, 255, 0.1);
-    color: #aeaeb2;
+    color: #d1d1d6;
   }
   .popwebup-btn {
-    background: #3a3a3c;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.06);
     color: #f2f2f7;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
   .popwebup-btn:hover {
-    background: #48484a;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .popwebup-btn-close {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: #98989d;
+  }
+  .popwebup-btn-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f2f2f7;
   }
   .popwebup-frame-wrap,
   .popwebup-frame,
